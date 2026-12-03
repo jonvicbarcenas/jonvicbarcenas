@@ -27,9 +27,17 @@ export type DesktopWindow = {
 export type AppMeta = Pick<
   DesktopWindow,
   "id" | "title" | "subtitle" | "icon" | "className"
->;
+> & {
+  description: string;
+  category: string;
+};
 
 export type AppSearchResult = Pick<AppMeta, "id" | "icon" | "className"> & {
   label: string;
   detail: string;
+  kind: "app" | "project" | "tech" | "link";
+  /** External destination for `kind: "link"` results. */
+  href?: string;
 };
+
+export type Wallpaper = "abyss" | "grid" | "ember";

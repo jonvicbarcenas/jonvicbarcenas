@@ -2,21 +2,18 @@
 
 import {
   ArrowRight,
+  ArrowUpRight,
   BriefcaseBusiness,
-  ChevronRight,
-  Code2,
   Contact,
   Download,
-  Files,
   FolderCode,
   Home,
-  Laptop,
-  MapPin,
-  Terminal,
 } from "lucide-react";
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import type { WindowId } from "@/features/desktop/desktop.types";
+import { PROJECTS } from "@/features/apps/projects/projects.data";
+import { RESUME_URL } from "@/lib/links";
 import { ContactApp } from "@/features/apps/contact/contact-app";
 import { ExperienceApp } from "@/features/apps/experience/experience-app";
 
@@ -26,7 +23,6 @@ type AboutAppProps = {
   openWindow: (id: WindowId) => void;
   formStatus: string;
   onContactSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  onCopyFingerprint: () => void;
 };
 
 const VIEW_TABS = [
@@ -39,7 +35,6 @@ export function AboutApp({
   openWindow,
   formStatus,
   onContactSubmit,
-  onCopyFingerprint,
 }: AboutAppProps) {
   const [activeView, setActiveView] = useState<AboutView>("overview");
 
@@ -62,11 +57,6 @@ export function AboutApp({
             );
           })}
         </nav>
-        <div className="sidebar-device">
-          <Laptop />
-          <div><strong>Portfolio</strong><span>Next.js workstation</span></div>
-          <span className="online-dot" />
-        </div>
       </aside>
 
       <div className="about-main">
@@ -84,7 +74,7 @@ export function AboutApp({
 
         {activeView === "overview" ? <Overview openWindow={openWindow} /> : null}
         {activeView === "experience" ? <ExperienceApp /> : null}
-        {activeView === "contact" ? <ContactApp status={formStatus} onSubmit={onContactSubmit} onCopy={onCopyFingerprint} /> : null}
+        {activeView === "contact" ? <ContactApp status={formStatus} onSubmit={onContactSubmit} /> : null}
       </div>
     </div>
   );
@@ -95,31 +85,38 @@ function Overview({ openWindow }: { openWindow: (id: WindowId) => void }) {
     <div className="about-overview app-scroll">
       <section className="profile-hero">
         <div className="profile-copy">
-          <span className="availability"><span />Available for junior roles</span>
-          <p className="eyebrow">HELLO, I&apos;M</p>
-          <h1>Jon Vic<br /><span>Barcenas</span></h1>
-          <p className="profile-intro">BSIT student and junior developer building thoughtful web, mobile, systems, and AI-assisted products from Cebu, Philippines.</p>
+          
+          <h2>Jon Vic Barcenas</h2>
+          <p className="profile-role">Junior full-stack developer <span>·</span> Cebu, Philippines <span>·</span> <em>Open to internships</em></p>
+          <p className="profile-intro">I&apos;m a BSIT student at Cebu Institute of Technology – University, graduating in June 2027. I build web apps, backend services and small networked systems, and I host my projects on AWS and DigitalOcean. I&apos;m looking for internships in software engineering, QA and testing, cloud, or DevOps.</p>
           <div className="profile-actions">
             <button className="suggested-action" type="button" onClick={() => openWindow("projects")}><FolderCode />Explore projects</button>
-            <a className="standard-action" href="/Jon_Vic_Barcenas_CV.pdf" download><Download />Download CV</a>
+            <a className="standard-action" href={RESUME_URL} target="_blank" rel="noreferrer"><Download />View resume</a>
           </div>
         </div>
         <div className="profile-portrait">
           <div className="portrait-ring"><Image src="/image.jpg" alt="Portrait of Jon Vic Barcenas" width={240} height={240} priority /></div>
-          <span className="portrait-chip"><MapPin />Cebu, PH</span>
+          
         </div>
       </section>
 
+
       <section className="section-block">
         <div className="section-title">
-          <div><span className="eyebrow">CURRENTLY</span><h2>Building useful software</h2></div>
-          <button type="button" onClick={() => openWindow("projects")}>View all <ArrowRight /></button>
+          <h3>What I&apos;m working on</h3>
+          <button type="button" onClick={() => openWindow("projects")}>All {PROJECTS.length} projects <ArrowRight /></button>
         </div>
-        <div className="feature-rows">
-          <button type="button" onClick={() => openWindow("projects")}><span className="feature-icon blue"><Files /></span><div><strong>Product projects</strong><p>Deployed web apps, mobile systems, and real-time workflows.</p></div><ChevronRight /></button>
-          <button type="button" onClick={() => openWindow("stack")}><span className="feature-icon purple"><Code2 /></span><div><strong>Full-stack learning</strong><p>React, TypeScript, Spring Boot, Kotlin, Python, and databases.</p></div><ChevronRight /></button>
-          <button type="button" onClick={() => openWindow("terminal")}><span className="feature-icon green"><Terminal /></span><div><strong>Terminal portfolio</strong><p>Run help, neofetch, ls, whoami, or open an application.</p></div><ChevronRight /></button>
-        </div>
+        <ul className="work-list">
+          {PROJECTS.slice(0, 3).map((project) => (
+            <li key={project.title}>
+              <a href={project.liveHref ?? project.href} target="_blank" rel="noreferrer">
+                <div><strong>{project.title}</strong><p>{project.description}</p></div>
+                <span className="work-meta">{project.meta}</span>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

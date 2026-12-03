@@ -1,8 +1,6 @@
 import {
   ArrowUpRight,
   BriefcaseBusiness,
-  Copy,
-  Download,
   FileDown,
   GitBranch,
   Mail,
@@ -11,22 +9,20 @@ import {
   Send,
 } from "lucide-react";
 import type { FormEvent } from "react";
+import { RESUME_URL } from "@/lib/links";
 
 type ContactAppProps = {
   status: string;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  onCopy: () => void;
 };
 
-export function ContactApp({ status, onSubmit, onCopy }: ContactAppProps) {
+export function ContactApp({ status, onSubmit }: ContactAppProps) {
   return (
     <div className="contact-app app-scroll">
-      <div className="contact-intro">
-        <span className="feature-icon blue"><Mail aria-hidden="true" /></span>
+      <div className="contact-intro page-head">
         <div>
-          <span className="eyebrow">NEW MESSAGE</span>
-          <h1>Let&apos;s build something useful.</h1>
-          <p>I&apos;m open to junior developer work, thoughtful collaborations, project conversations, and mentorship.</p>
+          <h2>Let&apos;s build something useful.</h2>
+          <p>I&apos;m looking for internships in software engineering, QA and testing, cloud, or DevOps, and I&apos;m open to freelance projects like the Pickle Nomads portal.</p>
         </div>
       </div>
 
@@ -58,7 +54,7 @@ export function ContactApp({ status, onSubmit, onCopy }: ContactAppProps) {
 
         <aside className="contact-details">
           <section>
-            <h2>Contact details</h2>
+            <h3>Contact details</h3>
             <a href="mailto:jonvicbarcenas1@gmail.com">
               <span><Mail aria-hidden="true" /></span>
               <div><small>Email</small><strong>jonvicbarcenas1@gmail.com</strong></div>
@@ -74,17 +70,12 @@ export function ContactApp({ status, onSubmit, onCopy }: ContactAppProps) {
           </section>
 
           <section>
-            <h2>Find me online</h2>
+            <h3>Find me online</h3>
             <div className="social-buttons">
               <a href="https://github.com/jonvicbarcenas" target="_blank" rel="noreferrer"><GitBranch />GitHub<ArrowUpRight /></a>
               <a href="https://linkedin.com/in/jonvicbarcenas" target="_blank" rel="noreferrer"><BriefcaseBusiness />LinkedIn<ArrowUpRight /></a>
-              <a href="/Jon_Vic_Barcenas_CV.pdf" download><FileDown />Resume<Download /></a>
+              <a href={RESUME_URL} target="_blank" rel="noreferrer"><FileDown />Resume<ArrowUpRight /></a>
             </div>
-          </section>
-
-          <section className="fingerprint">
-            <div><small>Portfolio fingerprint</small><code>JVB-REACT-TS-JAVA-KOTLIN-AI</code></div>
-            <button type="button" onClick={onCopy} aria-label="Copy portfolio fingerprint"><Copy /></button>
           </section>
         </aside>
       </div>

@@ -1,5 +1,6 @@
 import {
   Activity,
+  Wifi,
   Library,
   RadioTower,
   ReceiptText,
@@ -10,6 +11,29 @@ import {
 import type { Project } from "./projects.types";
 
 export const PROJECTS: Project[] = [
+  {
+    title: "EndoBridge",
+    status: "Deployed",
+    statusTone: "production",
+    meta: "Capstone · React · Node.js · MongoDB · Gemini",
+    description: "Capstone project I led with a five-person team: a lab result and symptom tracker for PCOS. It flags out-of-range values across ten lab markers, reads uploaded lab PDFs with an OCR fallback, and calls Gemini through a validated, rate-limited server proxy.",
+    tags: ["React", "TypeScript", "Node.js", "MongoDB", "Vitest", "Playwright"],
+    href: "https://github.com/jonvicbarcenas/endobridge",
+    liveHref: "https://endobridge.vercel.app",
+    linkLabel: "Source code",
+    icon: Activity,
+    search: "health pcos ai report vite node mongodb capstone team lead ocr playwright",
+  },
+  {
+    title: "Pickle Nomads WiFi Portal",
+    status: "Client project",
+    statusTone: "production",
+    meta: "MikroTik RouterOS · Raspberry Pi · Python",
+    description: "A commissioned WiFi captive portal for a coffee shop and pickleball venue in General Santos City. Access codes live in a local database on a Raspberry Pi Zero 2 W, and a Python sync job sends usage data to the cloud for the manager's analytics.",
+    tags: ["MikroTik", "RouterOS scripting", "Raspberry Pi", "Python"],
+    icon: Wifi,
+    search: "wifi captive portal mikrotik routeros raspberry pi python cloud client freelance pickle nomads networking",
+  },
   {
     title: "Streanime / MyroniX",
     status: "Production UI",
@@ -22,19 +46,6 @@ export const PROJECTS: Project[] = [
     icon: Sparkles,
     search: "anime streaming manga vidstack firebase admin",
     image: "/myronix.png",
-  },
-  {
-    title: "EndoBridge",
-    status: "Deployed",
-    statusTone: "production",
-    meta: "React 18 · Vite · Node API · Gemini · MongoDB",
-    description: "An AI-assisted PCOS monitoring companion that turns session and lab data into structured insight reports with validation, safety notices, PDF support, and test coverage.",
-    tags: ["React", "TypeScript", "Gemini API", "Vitest"],
-    href: "https://github.com/jonvicbarcenas/endobridge",
-    liveHref: "https://endobridge.vercel.app",
-    linkLabel: "Source code",
-    icon: Activity,
-    search: "health pcos ai report vite node mongodb",
   },
   {
     title: "QueueMS",

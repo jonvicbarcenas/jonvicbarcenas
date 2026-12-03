@@ -1,29 +1,47 @@
-import { Bluetooth, ChevronRight, Lock, Monitor, Moon, Palette, Power, Settings, Volume2, Wifi } from "lucide-react";
+import { Image as ImageIcon, Lock, Monitor, Moon, Palette, Sun } from "lucide-react";
+import { WALLPAPERS } from "../desktop.data";
+import type { Wallpaper } from "../desktop.types";
 
 type QuickSettingsPanelProps = {
-  wifiOn: boolean; setWifiOn: (value: boolean) => void;
-  bluetoothOn: boolean; setBluetoothOn: (value: boolean) => void;
   nightLight: boolean; setNightLight: (value: boolean) => void;
   darkMode: boolean; setDarkMode: (value: boolean) => void;
   brightness: number; setBrightness: (value: number) => void;
-  volume: number; setVolume: (value: number) => void;
-  notify: (message: string) => void;
+  wallpaper: Wallpaper; setWallpaper: (value: Wallpaper) => void;
+  onLock: () => void;
 };
 
 export function QuickSettingsPanel(props: QuickSettingsPanelProps) {
+  const toggles = [
+    { label: "Dark style", detail: props.darkMode ? "On" : "Off", on: props.darkMode, icon: props.darkMode ? Palette : Sun, toggle: () => props.setDarkMode(!props.darkMode) },
+    { label: "Night Light", detail: props.nightLight ? "Warm" : "Off", on: props.nightLight, icon: Moon, toggle: () => props.setNightLight(!props.nightLight) },
+  ];
+
   return (
-    <aside className="panel-popover quick-popover" aria-label="Quick settings">
-      <div className="quick-sliders">
-        <label><Monitor /><input type="range" min="0" max="100" value={props.brightness} onChange={(event) => props.setBrightness(Number(event.target.value))} aria-label="Screen brightness" /><span>{props.brightness}%</span></label>
-        <label><Volume2 /><input type="range" min="0" max="100" value={props.volume} onChange={(event) => props.setVolume(Number(event.target.value))} aria-label="Volume" /><span>{props.volume}%</span></label>
-      </div>
+    <aside className="panel-popover quick-popover" aria-label="Display settings">
       <div className="quick-grid">
-        <button className={props.wifiOn ? "is-on" : ""} type="button" onClick={() => props.setWifiOn(!props.wifiOn)}><span><Wifi /></span><div><strong>Wi-Fi</strong><small>{props.wifiOn ? "Portfolio Network" : "Off"}</small></div><ChevronRight /></button>
-        <button className={props.bluetoothOn ? "is-on" : ""} type="button" onClick={() => props.setBluetoothOn(!props.bluetoothOn)}><span><Bluetooth /></span><div><strong>Bluetooth</strong><small>{props.bluetoothOn ? "On" : "Off"}</small></div></button>
-        <button className={props.nightLight ? "is-on" : ""} type="button" onClick={() => props.setNightLight(!props.nightLight)}><span><Moon /></span><div><strong>Night Light</strong><small>{props.nightLight ? "On" : "Off"}</small></div></button>
-        <button className={props.darkMode ? "is-on" : ""} type="button" onClick={() => props.setDarkMode(!props.darkMode)}><span><Palette /></span><div><strong>Dark Style</strong><small>{props.darkMode ? "On" : "Off"}</small></div></button>
+        {toggles.map((item) => {
+          const Icon = item.icon;
+          return (
+            <button key={item.label} className={item.on ? "is-on" : ""} type="button" onClick={item.toggle} aria-pressed={item.on}>
+              <Icon aria-hidden="true" /><span><strong>{item.label}</strong><small>{item.detail}</small></span>
+            </button>
+          );
+        })}
       </div>
-      <div className="power-row"><button type="button" onClick={() => props.notify("Settings are available from the desktop")} aria-label="Settings"><Settings /></button><button type="button" onClick={() => props.notify("Session locked for 1 second")} aria-label="Lock"><Lock /></button><button type="button" onClick={() => props.notify("Power controls are disabled in this portfolio")} aria-label="Power"><Power /></button></div>
+      <div className="quick-sliders">
+        <label><Monitor aria-hidden="true" /><input type="range" min="30" max="100" value={props.brightness} onChange={(event) => props.setBrightness(Number(event.target.value))} aria-label="Brightness" style={{ "--fill": `${((props.brightness - 30) / 70) * 100}%` } as React.CSSProperties} /><span>{props.brightness}%</span></label>
+      </div>
+      <div className="quick-wallpapers" role="radiogroup" aria-label="Wallpaper">
+        <span><ImageIcon aria-hidden="true" />Wallpaper</span>
+        <div>
+          {WALLPAPERS.map((item) => (
+            <button key={item.id} type="button" role="radio" aria-checked={props.wallpaper === item.id} className={`wp-swatch wp-${item.id} ${props.wallpaper === item.id ? "is-on" : ""}`} onClick={() => props.setWallpaper(item.id)} title={item.label} aria-label={item.label} />
+          ))}
+        </div>
+      </div>
+      <div className="power-row">
+        <button type="button" onClick={props.onLock}><Lock aria-hidden="true" />Lock screen</button>
+      </div>
     </aside>
   );
 }

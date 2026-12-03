@@ -7,8 +7,8 @@ export type Project = {
   meta: string;
   description: string;
   tags: string[];
-  href: string;
-  linkLabel: string;
+  href?: string;
+  linkLabel?: string;
   icon: LucideIcon;
   search: string;
   liveHref?: string;

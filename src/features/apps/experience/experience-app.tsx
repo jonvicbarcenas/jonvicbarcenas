@@ -1,41 +1,57 @@
-import { BriefcaseBusiness, ExternalLink } from "lucide-react";
-import { EXPERIENCE } from "./experience.data";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { CERTIFICATIONS, EXPERIENCE } from "./experience.data";
 
 export function ExperienceApp() {
   return (
     <div className="experience-app app-scroll">
-      <header>
-        <span className="feature-icon purple">
-          <BriefcaseBusiness aria-hidden="true" />
-        </span>
-        <div>
-          <span className="eyebrow">JOURNEY</span>
-          <h1>Experience &amp; learning</h1>
-          <p>Milestones from foundational study to complete product work.</p>
-        </div>
+      <header className="page-head">
+        <h2>Experience &amp; education</h2>
+        <p>Client work, team projects and study, newest first.</p>
       </header>
 
       <div className="timeline">
-        {EXPERIENCE.map((item, index) => (
-          <article key={`${item.year}-${item.title}`}>
+        {EXPERIENCE.map((item) => (
+          <article key={item.title}>
             <div className="timeline-year">
               <span>{item.year}</span>
               <i />
             </div>
             <div className="timeline-card">
-              <small>Milestone {String(index + 1).padStart(2, "0")}</small>
-              <h2>{item.title}</h2>
-              <h3>{item.subtitle}</h3>
+              <h3>{item.title}</h3>
+              <h4>{item.subtitle}</h4>
               <p>{item.description}</p>
-              {"certificate" in item ? (
-                <a href={item.certificate} target="_blank" rel="noreferrer">
-                  View certificate <ExternalLink aria-hidden="true" />
+              {item.points ? <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul> : null}
+              {item.href ? (
+                <a href={item.href} target="_blank" rel="noreferrer">
+                  {item.linkLabel ?? "Learn more"} <ExternalLink aria-hidden="true" />
                 </a>
               ) : null}
             </div>
           </article>
         ))}
       </div>
+
+      <section className="cert-section" aria-labelledby="certifications-heading">
+        <h3 id="certifications-heading">Certifications</h3>
+        <ul className="cert-list">
+          {CERTIFICATIONS.map((cert) => {
+            const body = (
+              <>
+                <div><strong>{cert.name}</strong><span>{cert.issuer}</span></div>
+                <time>{cert.date}</time>
+                {cert.href ? <ArrowUpRight aria-hidden="true" /> : <i aria-hidden="true" />}
+              </>
+            );
+            return (
+              <li key={cert.name}>
+                {cert.href
+                  ? <a href={cert.href} target="_blank" rel="noreferrer" aria-label={`${cert.name}, ${cert.issuer}, ${cert.date} — view credential`}>{body}</a>
+                  : <div className="cert-row">{body}</div>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </div>
   );
 }

@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cantarell, Fira_Code } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const uiFont = Cantarell({
+  variable: "--font-ui-face",
+  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const monoFont = Fira_Code({
+  variable: "--font-mono-face",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Jon Vic Barcenas | Linux Desktop Portfolio",
+  title: "Jon Vic Barcenas — Junior Full-Stack Developer",
   description:
-    "An interactive Linux desktop portfolio for Jon Vic T. Barcenas, a BSIT student and junior developer building with React, TypeScript, Java, Kotlin, Python, and AI-assisted workflows.",
+    "Portfolio of Jon Vic T. Barcenas, a BSIT student and junior full-stack developer in Cebu, Philippines, building with React, TypeScript, Java, Kotlin, and Python.",
   authors: [{ name: "Jon Vic Barcenas" }],
   openGraph: {
-    title: "Jon Vic Barcenas | Linux Desktop Portfolio",
+    title: "Jon Vic Barcenas — Junior Full-Stack Developer",
     description: "Projects, stack, and contact details for Jon Vic T. Barcenas.",
     url: "https://github.com/jonvicbarcenas",
     siteName: "Portfolio.sh",
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${uiFont.variable} ${monoFont.variable}`}>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

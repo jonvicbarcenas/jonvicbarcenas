@@ -16,6 +16,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { PROJECTS } from "./projects.data";
 import { ProjectCard } from "./project-card";
 import type { Project } from "./projects.types";
+import { RESUME_URL } from "@/lib/links";
 
 type ProjectsAppProps = {
   query: string;
@@ -31,7 +32,7 @@ export function ProjectsApp({ query, setQuery, items }: ProjectsAppProps) {
           <p>Places</p>
           <button className="is-selected" type="button" onClick={() => setQuery("")}><FolderCode />Projects <span>{PROJECTS.length}</span></button>
           <a href="https://github.com/jonvicbarcenas" target="_blank" rel="noreferrer"><GitBranch />GitHub <ExternalLink /></a>
-          <a href="/Jon_Vic_Barcenas_CV.pdf" download><FileDown />Curriculum vitae</a>
+          <a href={RESUME_URL} target="_blank" rel="noreferrer"><FileDown />resume.pdf <ExternalLink /></a>
           <p>Technology</p>
           <button type="button" onClick={() => setQuery("React")}><FolderCode />React</button>
           <button type="button" onClick={() => setQuery("Java")}><Coffee />Java</button>
@@ -43,7 +44,7 @@ export function ProjectsApp({ query, setQuery, items }: ProjectsAppProps) {
         <div className="app-toolbar">
           <div className="breadcrumb">
             <button type="button" onClick={() => setQuery("")} aria-label="All projects"><Home /></button>
-            <ChevronRight /><strong>Projects</strong>
+            <ChevronRight /><span className="crumb">jonvic</span><ChevronRight /><strong>projects</strong>
           </div>
           <label className="toolbar-search">
             <Search />
@@ -57,11 +58,9 @@ export function ProjectsApp({ query, setQuery, items }: ProjectsAppProps) {
         <div className="projects-scroll app-scroll">
           <div className="folder-summary">
             <div>
-              <span className="eyebrow">PORTFOLIO / PROJECTS</span>
-              <h1>{query ? `Results for “${query}”` : "Selected work"}</h1>
+              <h2>{query ? `Results for “${query}”` : "Selected work"}</h2>
               <p>{items.length} {items.length === 1 ? "project" : "projects"} · sorted by relevance</p>
             </div>
-            <span className="folder-art"><FolderCode /></span>
           </div>
           {items.length ? (
             <div className="project-cards">{items.map((project) => <ProjectCard key={project.title} project={project} />)}</div>
